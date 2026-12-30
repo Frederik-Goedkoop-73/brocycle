@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bro-Cycle</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; background: #141013; overflow: hidden; }
+  body { display: grid; place-items: center; }
+
+  /* game.js sets the stage size, and --px = how big one game pixel is on screen */
+  #stage {
+    position: relative; overflow: hidden; user-select: none;
+    font: 700 calc(var(--px, 3px) * 7) / 1.2 "Courier New", ui-monospace, monospace;
+    color: #fff8e0; text-shadow: calc(var(--px, 3px) * .7) calc(var(--px, 3px) * .7) 0 #141013;
+  }
+  canvas { image-rendering: pixelated; display: block; }
+  #screen { width: 100%; height: 100%; cursor: crosshair; }
+
+  /* --- HUD --- */
+  .hud { position: absolute; pointer-events: none; display: flex; align-items: center; gap: calc(var(--px) * 4); }
+  #topLeft  { left: calc(var(--px) * 6); top: calc(var(--px) * 5); }
+  #topRight { right: calc(var(--px) * 6); top: calc(var(--px) * 5); }
+  #portrait { width: calc(var(--px) * 16); height: calc(var(--px) * 16); }
+  #hearts   { height: calc(var(--px) * 7); }
+  #cycle    { width: calc(var(--px) * 80); height: calc(var(--px) * 4); margin-top: calc(var(--px) * 2);
+              background: #2b2a38; outline: var(--px) solid #141013; }
+  #cycleFill { height: 100%; width: 100%; background: #ffd23f; transform-origin: left; }
+  #cycleFill.hot { background: #d9352c; }
+  #mute { pointer-events: auto; font: inherit; color: inherit; text-shadow: inherit; cursor: pointer;
+          background: #2b2a38; border: var(--px) solid #141013; padding: 0 calc(var(--px) * 3); }
+  #mute:focus-visible { outline: var(--px) solid #ffd23f; }
+
+  /* --- big text: Bro name on swap, title, win screen --- */
+  #banner { position: absolute; left: 0; right: 0; top: 22%; text-align: center; pointer-events: none;
+            font-size: calc(var(--px) * 18); color: #ffd23f; opacity: 0; }
+  #banner.show { animation: slam .9s steps(9) both; }
+  @keyframes slam { 0% { transform: scale(2.2); opacity: 0; } 20% { transform: scale(1); opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
+  #message { position: absolute; inset: 0; display: grid; place-content: center; text-align: center;
+             pointer-events: none; white-space: pre-wrap; background: rgba(20, 16, 19, .62); }
+  #message[hidden] { display: none; }
+  #message b { font-size: calc(var(--px) * 30); line-height: 1.1; color: #ff8a1f; }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="screen" width="384" height="216"></canvas>
+    <div id="topLeft" class="hud">
+      <canvas id="portrait" width="16" height="16"></canvas>
+      <div>
+        <div id="broName"></div>
+        <div id="cycle"><div id="cycleFill"></div></div>
+      </div>
+      <canvas id="hearts" width="26" height="7"></canvas>
+    </div>
+    <div id="topRight" class="hud">
+      <span id="info"></span>
+      <button id="mute" type="button" title="Mute (M)">SFX ON</button>
+    </div>
+    <div id="banner"></div>
+    <div id="message"></div>
+  </div>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
